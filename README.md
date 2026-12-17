@@ -1,6 +1,7 @@
 # Portfolio
 
-A personal developer portfolio built with [Astro](https://astro.build). Minimal, fast, light/dark aware.
+A personal developer portfolio built with [Astro](https://astro.build), in an editorial, print-inspired style:
+serif display type, ruled grids, numbered project indexes. Smooth scrolling and a quiet cross-fade between pages, no other animation.
 
 ## Run it locally
 
@@ -15,12 +16,12 @@ npm run dev        # http://localhost:4321
 
 | What | Where |
 | --- | --- |
-| Name, tagline, email, socials | `src/data/site.ts` |
+| Name, headline, tagline, email, socials | `src/data/site.ts` (wrap words in `*asterisks*` in the headline to italicise them) |
 | About text, skills | `src/data/site.ts` |
 | Experience & education | `src/data/site.ts` |
 | Your CV | Put it at `public/resume.pdf` |
 | Projects | `src/content/projects/*.md` |
-| Colors & fonts | `src/styles/global.css` |
+| Colors & fonts | `src/styles/global.css` (tokens at the top) |
 | Site URL (for SEO) | `astro.config.mjs` → `site` |
 
 ## Adding a project
@@ -47,7 +48,8 @@ order: 1                   # lower = shown first in its section
 ## Outcome
 ```
 
-Screenshots: put images in `public/images/` and reference them as `![Alt text](/images/my-app.png)`.
+Screenshots: put images in `public/images/`. Add `cover: /images/my-app.jpg` (and `coverAlt`) to the front matter for a
+full-width image at the top of the project page, or reference images inline as `![Alt text](/images/my-app-2.png)`.
 
 The four projects that ship with the template are examples. Delete them once you add your own.
 

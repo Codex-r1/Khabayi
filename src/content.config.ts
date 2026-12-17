@@ -16,6 +16,9 @@ const projects = defineCollection({
     liveUrl: z.url().optional(),
     repoUrl: z.url().optional(),
     featured: z.boolean().default(false),
+    // Optional image in /public, e.g. /images/my-app.jpg — shown at the top of the project page
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     // Lower numbers appear first within a section
     order: z.number().default(100),
   }),

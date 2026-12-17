@@ -7,8 +7,13 @@ export const site = {
   name: 'Your Name',
   role: 'Software Developer',
   location: 'City, Country',
+  // Wrap words in *asterisks* to set them in italics.
+  headline: 'A developer building *careful, useful* software for clients, communities & the classroom.',
   tagline:
     'I build reliable, well-crafted web applications — from client products in production to academic research projects.',
+  currently: 'Open to new roles & freelance work',
+  focus: 'Full-stack web, data & product engineering',
+  since: 2021, // year you started building — shown in the masthead
   email: 'you@example.com',
   resumeUrl: '/resume.pdf', // drop your CV into /public/resume.pdf
   socials: [

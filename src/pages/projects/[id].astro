@@ -3,65 +3,160 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+  const all = await getCollection('projects');
+  const order = { professional: 0, academic: 1 } as const;
+  const projects = all.sort(
+    (a, b) =>
+      order[a.data.category] - order[b.data.category] ||
+      a.data.order - b.data.order ||
+      b.data.year - a.data.year,
+  );
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      prev: projects[i - 1] ?? null,
+      next: projects[i + 1] ?? null,
+    },
+  }));
 }
 
-const { project } = Astro.props;
+const { project, prev, next } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, year, role, client, stack, liveUrl, repoUrl, category } = project.data;
+const { title, summary, year, role, client, stack, liveUrl, repoUrl, category, cover, coverAlt } =
+  project.data;
+const section = category === 'professional' ? 'Selected work' : 'Academic projects';
 const back = category === 'professional' ? '/#work' : '/#academic';
 ---
 
 <Base title={title} description={summary}>
-  <article class="container">
-    <a href={back} class="back">← All projects</a>
+  <article class="wrap">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <a href="/">Index</a><span>/</span><a href={back}>{section}</a><span>/</span><span
+        class="here">{title}</span
+      >
+    </nav>
 
-    <header>
-      <p class="kind">{category === 'professional' ? 'Professional work' : 'Academic project'}</p>
+    <header class="head">
       <h1>{title}</h1>
-      <p class="summary">{summary}</p>
-
-      <dl class="facts">
-        {client && (<div><dt>Client</dt><dd>{client}</dd></div>)}
-        {role && (<div><dt>Role</dt><dd>{role}</dd></div>)}
-        <div><dt>Year</dt><dd>{year}</dd></div>
-      </dl>
-
-      <ul class="tags">{stack.map((s) => <li>{s}</li>)}</ul>
-
-      {(liveUrl || repoUrl) && (
-        <div class="links">
-          {liveUrl && <a class="btn btn-primary" href={liveUrl} rel="noopener">View live site ↗</a>}
-          {repoUrl && <a class="btn" href={repoUrl} rel="noopener">Source code ↗</a>}
-        </div>
-      )}
+      <p class="dek">{summary}</p>
     </header>
 
-    <div class="body">
-      <Content />
+    {cover && (
+      <figure class="cover">
+        <img src={cover} alt={coverAlt ?? ''} />
+      </figure>
+    )}
+
+    <div class="grid-12 layout">
+      <aside class="meta">
+        <dl>
+          {client && (<div><dt class="label">Client</dt><dd>{client}</dd></div>)}
+          {role && (<div><dt class="label">Role</dt><dd>{role}</dd></div>)}
+          <div><dt class="label">Year</dt><dd>{year}</dd></div>
+          <div><dt class="label">Built with</dt><dd>{stack.join(', ')}</dd></div>
+          {(liveUrl || repoUrl) && (
+            <div>
+              <dt class="label">Links</dt>
+              <dd class="links">
+                {liveUrl && <a href={liveUrl} rel="noopener">Visit the live site ↗</a>}
+                {repoUrl && <a href={repoUrl} rel="noopener">Read the source ↗</a>}
+              </dd>
+            </div>
+          )}
+        </dl>
+      </aside>
+
+      <div class="body">
+        <Content />
+      </div>
     </div>
+
+    <nav class="pager grid-12" aria-label="More projects">
+      <div class="prev">
+        {prev && (
+          <a href={`/projects/${prev.id}/`}>
+            <span class="label">← Previous</span>
+            <span class="t">{prev.data.title}</span>
+          </a>
+        )}
+      </div>
+      <div class="next">
+        {next ? (
+          <a href={`/projects/${next.id}/`}>
+            <span class="label">Next →</span>
+            <span class="t">{next.data.title}</span>
+          </a>
+        ) : (
+          <a href="/">
+            <span class="label">Back to →</span>
+            <span class="t">the index</span>
+          </a>
+        )}
+      </div>
+    </nav>
   </article>
 </Base>
 
 <style>
-  article { padding-top: 3rem; padding-bottom: 5rem; }
-  .back { font-size: 0.9rem; color: var(--muted); }
-  header { padding: 2.5rem 0; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; }
-  .kind { font-family: var(--mono); font-size: 0.8125rem; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.75rem; }
-  h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 700; }
-  .summary { font-size: 1.1875rem; color: var(--muted); margin: 1rem 0 1.75rem; }
-  .facts { display: flex; flex-wrap: wrap; gap: 2rem; margin: 0 0 1.5rem; }
-  .facts dt { font-size: 0.8125rem; color: var(--subtle); }
-  .facts dd { margin: 0; font-weight: 500; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  article { padding-bottom: 4rem; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); color: var(--ink-3); }
+  .crumbs a { text-decoration: none; color: var(--ink-2); }
+  .crumbs a:hover { color: var(--accent); }
+  .here { color: var(--ink); }
 
-  .body :global(h2) { font-size: 1.375rem; margin: 2.5rem 0 0.75rem; }
-  .body :global(h3) { font-size: 1.125rem; margin: 2rem 0 0.5rem; }
-  .body :global(p), .body :global(li) { color: var(--muted); }
-  .body :global(ul) { padding-left: 1.2rem; }
-  .body :global(img) { max-width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); margin: 1rem 0; }
-  .body :global(blockquote) { margin: 0 0 1.5rem; padding: 0.75rem 1rem; background: var(--accent-soft); border-radius: 8px; font-size: 0.9375rem; }
-  .body :global(blockquote p) { margin: 0; color: var(--text); }
-  .body :global(code) { font-family: var(--mono); font-size: 0.9em; }
+  .head { padding: clamp(3rem, 7vw, 5.5rem) 0 3rem; border-bottom: 1px solid var(--ink); }
+  h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.025em; max-width: 14ch; }
+  .dek { font-size: clamp(1.25rem, 2vw, 1.625rem); font-style: italic; color: var(--ink-2); max-width: 36rem; margin: 1.75rem 0 0; line-height: 1.4; }
+
+  .cover { margin: 3rem 0 0; }
+  .cover img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
+
+  .layout { padding: 3.5rem 0 5rem; }
+  .meta { grid-column: 1 / span 3; }
+  .meta dl { margin: 0; position: sticky; top: 5.5rem; }
+  .meta dl > div { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+  .meta dt { color: var(--ink-3); margin-bottom: 0.25rem; }
+  .meta dd { margin: 0; font-size: 1.0625rem; line-height: 1.45; }
+  .links { display: flex; flex-direction: column; gap: 0.25rem; }
+
+  .body { grid-column: 5 / span 7; max-width: 40rem; }
+  .body :global(> p:first-of-type::first-letter) {
+    font-family: var(--display);
+    float: left;
+    font-size: 4.4em;
+    line-height: 0.8;
+    padding: 0.08em 0.1em 0 0;
+    color: var(--accent);
+  }
+  .body :global(h2) { font-size: 2.25rem; margin: 3rem 0 1rem; }
+  .body :global(h2:first-child) { margin-top: 0; }
+  .body :global(h3) { font-size: 1.625rem; margin: 2.25rem 0 0.75rem; }
+  .body :global(p) { margin: 0 0 1.25rem; }
+  .body :global(ul), .body :global(ol) { padding-left: 1.2rem; margin: 0 0 1.25rem; }
+  .body :global(li) { margin-bottom: 0.35rem; }
+  .body :global(img) { max-width: 100%; height: auto; border: 1px solid var(--ink); margin: 1.5rem 0; }
+  .body :global(blockquote) {
+    margin: 0 0 2.5rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--paper-2);
+    border-left: 2px solid var(--accent);
+    font-size: 1rem;
+  }
+  .body :global(blockquote p) { margin: 0; }
+  .body :global(code) { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); padding: 0.1em 0.3em; }
+
+  .pager { border-top: 1px solid var(--ink); padding-top: 1.5rem; row-gap: 2rem; }
+  .prev { grid-column: 1 / span 6; }
+  .next { grid-column: 7 / -1; text-align: right; }
+  .pager a { text-decoration: none; display: inline-flex; flex-direction: column; gap: 0.5rem; }
+  .pager .label { color: var(--ink-3); }
+  .pager .t { font-family: var(--display); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; }
+  .pager a:hover .t { color: var(--accent); font-style: italic; }
+
+  @media (max-width: 900px) {
+    .meta, .body { grid-column: 1 / -1; }
+    .meta dl { position: static; margin-bottom: 2.5rem; }
+    .prev, .next { grid-column: 1 / -1; text-align: left; }
+  }
 </style>
