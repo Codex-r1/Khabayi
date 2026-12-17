@@ -1,0 +1,39 @@
+---
+import { site } from '../data/site';
+
+const links = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#academic', label: 'Academic' },
+  { href: '/#about', label: 'About' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header>
+  <div class="container bar">
+    <a href="/" class="brand">{site.name}</a>
+    <nav aria-label="Main">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 3.75rem; gap: 1rem; }
+  .brand { color: var(--text); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+  nav { display: flex; gap: 1.25rem; overflow-x: auto; }
+  nav a { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 560px) {
+    nav a:nth-child(n + 4) { display: none; }
+  }
+</style>

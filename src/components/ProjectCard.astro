@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, year, stack, client, role } = project.data;
+const meta = [client ?? role, year].filter(Boolean).join(' · ');
+---
+
+<article class="card">
+  <a href={`/projects/${project.id}/`} class="stretched">
+    <div class="top">
+      <h3>{title}</h3>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <p class="meta">{meta}</p>
+    <p class="summary">{summary}</p>
+  </a>
+  <ul class="tags">
+    {stack.map((s) => <li>{s}</li>)}
+  </ul>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover { border-color: var(--subtle); transform: translateY(-2px); }
+  .stretched { color: inherit; display: block; }
+  .stretched:hover { text-decoration: none; }
+  .stretched::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  h3 { font-size: 1.125rem; font-weight: 600; }
+  .arrow { color: var(--subtle); transition: transform 0.15s, color 0.15s; }
+  .card:hover .arrow { transform: translateX(3px); color: var(--accent); }
+  .meta { margin: 0.25rem 0 0.75rem; font-size: 0.875rem; color: var(--subtle); }
+  .summary { margin: 0 0 1rem; color: var(--muted); font-size: 0.975rem; }
+</style>

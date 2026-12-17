@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container row">
+    <span>© {year} {site.name}</span>
+    <span class="links">
+      {site.socials.map((s) => <a href={s.url} rel="noopener">{s.label}</a>)}
+    </span>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--border); padding: 2rem 0 3rem; font-size: 0.875rem; color: var(--subtle); }
+  .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .links { display: flex; gap: 1rem; }
+  .links a { color: var(--muted); }
+</style>
