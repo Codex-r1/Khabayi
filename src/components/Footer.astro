@@ -7,6 +7,7 @@ const year = new Date().getFullYear();
   <div class="wrap row">
     <span>© {year} {site.name}</span>
     <span class="links">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
       {site.socials.map((s) => <a href={s.url} rel="noopener">{s.label}</a>)}
       <a href="#top">Back to top ↑</a>
     </span>
@@ -16,7 +17,7 @@ const year = new Date().getFullYear();
 <style>
   footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.5rem; font-size: 0.875rem; color: var(--ink-3); }
   .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-  .links { display: flex; gap: 1.5rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
   .links a { color: var(--ink-2); }
   .links a:hover { color: var(--ink); }
 </style>

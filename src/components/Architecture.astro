@@ -1,0 +1,77 @@
+---
+// A simple left-to-right architecture diagram, drawn with HTML and CSS
+// so it stays sharp, accessible and easy to edit from a project's front matter.
+interface Box {
+  name: string;
+  tech: string;
+  note?: string;
+}
+
+interface Props {
+  columns: Box[][];
+}
+
+const { columns } = Astro.props;
+---
+
+<figure class="arch">
+  <ol class="cols">
+    {
+      columns.map((col, i) => (
+        <li class="col">
+          {i > 0 && <span class="arrow" aria-hidden="true" />}
+          <ul class="boxes">
+            {col.map((box) => (
+              <li class="box">
+                <span class="name">{box.name}</span>
+                <span class="tech">{box.tech}</span>
+                {box.note && <span class="note">{box.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>Requests flow left to right; each column talks to the next.</figcaption>
+</figure>
+
+<style>
+  .arch { margin: 0; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  .cols { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
+  .col { display: flex; align-items: center; flex: 1 1 0; min-width: 0; }
+  .boxes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; flex: 1; }
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+  }
+  .name { font-size: 0.75rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); }
+  .tech { font-weight: 500; color: var(--ink); line-height: 1.35; }
+  .note { font-size: 0.875rem; color: var(--ink-2); line-height: 1.45; }
+
+  .arrow { flex: 0 0 2rem; height: 1px; background: var(--ink-3); position: relative; margin: 0 0.35rem; }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border: 4.5px solid transparent;
+    border-left: 7px solid var(--ink-3);
+    border-right: 0;
+  }
+
+  figcaption { margin-top: 1rem; font-size: 0.8125rem; color: var(--ink-3); }
+
+  @media (max-width: 760px) {
+    .cols { flex-direction: column; }
+    .col { flex-direction: column; align-items: stretch; }
+    .arrow { flex: 0 0 1.75rem; width: 1px; height: 1.75rem; align-self: center; margin: 0.35rem 0; }
+    .arrow::after { right: auto; top: auto; bottom: -1px; left: -4px; border: 4.5px solid transparent; border-top: 7px solid var(--ink-3); border-bottom: 0; }
+    figcaption { display: none; }
+  }
+</style>

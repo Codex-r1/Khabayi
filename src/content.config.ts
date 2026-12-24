@@ -21,6 +21,14 @@ const projects = defineCollection({
     // Optional image in /public, e.g. /images/my-app.jpg — shown at the top of the project page
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    // Short category shown on the card, e.g. "Full-stack · Client project"
+    label: z.string().optional(),
+    // Where the project stands today, shown on its page
+    status: z.string().optional(),
+    // Architecture diagram: columns left to right; each column holds one or more boxes
+    architecture: z
+      .array(z.array(z.object({ name: z.string(), tech: z.string(), note: z.string().optional() })))
+      .optional(),
     // Lower numbers appear first within a section
     order: z.number().default(100),
   }),

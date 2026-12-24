@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Architecture from '../../components/Architecture.astro';
 
 export async function getStaticPaths() {
   const all = await getCollection('projects', (p) => !p.data.draft);
@@ -23,7 +24,7 @@ export async function getStaticPaths() {
 
 const { project, prev, next } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, year, role, client, stack, liveUrl, repoUrl, category, cover, coverAlt } =
+const { title, summary, year, role, client, stack, liveUrl, repoUrl, category, cover, coverAlt, label, status, architecture } =
   project.data;
 const back = category === 'professional' ? '/#work' : '/#academic';
 const kind = category === 'professional' ? 'Real-world project' : 'Academic project';
@@ -34,7 +35,7 @@ const kind = category === 'professional' ? 'Real-world project' : 'Academic proj
     <a href={back} class="back">← Back to projects</a>
 
     <header class="head">
-      <p class="eyebrow">{kind}</p>
+      <p class="eyebrow">{label ?? kind}</p>
       <h1>{title}</h1>
       <p class="summary">{summary}</p>
       {(liveUrl || repoUrl) && (
@@ -51,12 +52,21 @@ const kind = category === 'professional' ? 'Real-world project' : 'Academic proj
       </figure>
     )}
 
+    {architecture && (
+      <section class="arch-section" aria-labelledby="arch-title">
+        <h2 id="arch-title" class="eyebrow">Architecture</h2>
+        <Architecture columns={architecture} />
+      </section>
+    )}
+
     <div class="layout">
       <aside>
         <dl class="facts">
           {client && (<div><dt>Client</dt><dd>{client}</dd></div>)}
           {role && (<div><dt>Role</dt><dd>{role}</dd></div>)}
           <div><dt>Year</dt><dd>{year}</dd></div>
+          <div><dt>Type</dt><dd>{kind}</dd></div>
+          {status && (<div><dt>Status</dt><dd>{status}</dd></div>)}
           <div>
             <dt>Stack</dt>
             <dd class="stack">{stack.map((s) => <span class="pill">{s}</span>)}</dd>
@@ -113,6 +123,9 @@ const kind = category === 'professional' ? 'Real-world project' : 'Academic proj
     border-radius: 12px 12px 0 0;
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 20px 50px -20px rgb(0 0 0 / 0.3);
   }
+
+  .arch-section { margin-top: 3.5rem; }
+  .arch-section h2 { margin-bottom: 1rem; font-weight: 400; }
 
   .layout { display: grid; grid-template-columns: 15rem 1fr; gap: 4rem; padding: 4rem 0 5rem; }
   .facts { margin: 0; position: sticky; top: 5.5rem; display: grid; gap: 1.25rem; }

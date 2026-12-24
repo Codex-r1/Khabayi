@@ -1,9 +1,10 @@
 ---
 title: Digital Safety Ambassador
-summary: A learning app, pioneered by KGGA, that teaches young people to stay safe online and to share what they learn.
+summary: A digital safety education platform developed through the KGGA initiative, helping young people build practical online safety skills and become advocates for safer digital communities.
+label: Cybersecurity education · Social impact
 category: professional
 year: 2026
-client: KGGA
+client: Kenya Girl Guides Association (KGGA)
 stack: [React]
 liveUrl: https://digital-safety1.vercel.app/
 cover: /images/digital-safety.png
@@ -12,22 +13,22 @@ order: 2
 ---
 
 Young people spend much of their lives online, but few are taught how to recognise scams,
-pressure tactics and other risks. KGGA set out to change that with a programme that trains
-young people as **Digital Safety Ambassadors**, who learn the skills and then pass them on
-to their peers.
+pressure tactics and other risks. Through a KGGA initiative, young people train as **Digital
+Safety Ambassadors**: they learn practical online safety skills, then pass them on to their peers.
 
-## What I built
+## What's built
 
 A React web app that guides each ambassador through the programme:
 
-- **Learn**: a path of short lessons, such as *Spot a suspicious message*, which teaches
+- **Learn**: a path of five short lessons, such as *Spot a suspicious message*, which teaches
   how to recognise pressure tactics in texts, calls and DMs and check requests safely
 - **Missions**: activities that turn each lesson into action in the real world
-- **Log**: a place to record activities and the number of people reached
-- **Progress**: lessons completed, activities logged and people reached, all at a glance
+- **Log**: a place to record outreach activities and the number of people reached
+- **Progress tracking**: lessons completed, activities logged and people reached, at a glance
 - Light and dark themes
 
 ## Approach
 
-Short, friendly lessons with a clear "what's next" on every screen, so that a young person
-can make progress in five minutes at a time and see the impact they're having.
+Short, friendly lessons of about five minutes each, with a clear "what's next" on every
+screen. The log and progress counters are built in so the programme can measure its reach
+as ambassadors start sharing what they've learned.

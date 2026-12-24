@@ -1,12 +1,24 @@
 ---
 title: Jijenge
 summary: A job marketplace for informal workers in Nairobi, where every finished job adds a stamp to a worker's card, building a reputation the next employer can trust.
+label: Full-stack · Marketplace
 category: academic
+status: Live; reworked and redesigned in 2026
 year: 2024
 stack: [MongoDB, Express, React, Node.js]
 liveUrl: https://jijenge.vercel.app/
 cover: /images/jijenge.webp
 coverAlt: Jijenge home page, with the headline "Find work nearby. Get known for doing it well." beside illustrated work cards for a cleaner and a mason in Nairobi.
+architecture:
+  - - name: Frontend
+      tech: React
+      note: Worker and employer views, work cards
+  - - name: API
+      tech: Node.js + Express
+      note: Accounts, jobs, applications, reviews
+  - - name: Database
+      tech: MongoDB
+      note: Workers, employers, jobs, ratings
 order: 3
 ---
 

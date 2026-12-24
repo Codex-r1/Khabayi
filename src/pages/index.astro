@@ -20,10 +20,11 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
     <!-- Intro -->
     <section class="hero">
       <div class="who">
-        <img class="avatar" src={site.avatar} alt={`${site.name}'s avatar`} width="88" height="88" />
+        <img class="avatar" src={site.avatar} alt={`${site.name}'s avatar`} width="112" height="112" />
         <div>
           <p class="name">{site.name}</p>
           <p class="role">{site.role} · {site.location}</p>
+          <p class="interests">{site.interests}</p>
         </div>
       </div>
 
@@ -46,7 +47,7 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
     </section>
 
     <!-- Work -->
-    <section id="work" class="section">
+    <section id="work" class="section work">
       <div class="section-head">
         <h2>Selected work</h2>
         <p>Client and real-world projects</p>
@@ -176,11 +177,12 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
 
 <style>
   /* Intro */
-  .hero { padding: clamp(3.5rem, 9vw, 6.5rem) 0 2.5rem; max-width: 48rem; }
-  .who { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
-  .avatar { width: 88px; height: 88px; border-radius: 24px; object-fit: cover; background: var(--ink); }
-  .name { margin: 0; font-weight: 500; font-size: 1.0625rem; }
-  .role { margin: 0.1rem 0 0; color: var(--ink-3); font-size: 0.9375rem; }
+  .hero { padding: clamp(3rem, 7vw, 5rem) 0 0; max-width: 50rem; }
+  .who { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem; }
+  .avatar { width: 112px; height: 112px; border-radius: 28px; object-fit: cover; background: var(--ink); flex-shrink: 0; }
+  .name { margin: 0; font-weight: 600; font-size: 1.25rem; letter-spacing: -0.015em; }
+  .role { margin: 0.15rem 0 0; color: var(--ink-2); font-size: 1rem; }
+  .interests { margin: 0.1rem 0 0; color: var(--ink-3); font-size: 0.9375rem; }
   h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; }
   .lead { color: var(--ink-2); font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); max-width: 38rem; margin: 1.5rem 0 2rem; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -188,6 +190,7 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgb(22 163 74 / 0.18); }
 
   /* Projects */
+  .work { padding-top: 3.5rem; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem 1.75rem; }
   #academic { padding-top: 1rem; }
 
@@ -223,5 +226,6 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
   }
   @media (max-width: 560px) {
     .line { flex-direction: column; gap: 0.2rem; }
+    .avatar { width: 88px; height: 88px; border-radius: 22px; }
   }
 </style>
