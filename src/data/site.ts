@@ -12,8 +12,8 @@ export const site = {
   // Wrap words in *asterisks* to set them in the serif italic accent.
   headline: 'I build *secure, practical* software, from payment platforms to machine-learning tools.',
   tagline:
-    'Full-stack developer and final-year Informatics & Computer Science student at Strathmore University. I build secure, data-driven web applications with React, Next.js, Node.js, Spring Boot and PostgreSQL, with a focus on cybersecurity and applied machine learning.',
-  currently: 'Open to graduate software roles · Graduating Dec 2026',
+    'Full-stack developer building secure, data-driven web applications with React, Next.js, Node.js, Spring Boot and PostgreSQL, with a focus on cybersecurity and applied machine learning.',
+  currently: 'Open to software engineering roles',
   focus: 'Full-stack development, security & applied ML',
   available: true, // shows the green "Available for work" badge
   email: 'ronahacheli@gmail.com',
@@ -26,7 +26,7 @@ export const site = {
 };
 
 export const about = [
-  "I'm a full-stack developer and final-year Informatics & Computer Science student at Strathmore University, with an interest in cybersecurity and applied machine learning. I've built payment-enabled web apps with React, Next.js, Node.js and PostgreSQL, a machine-learning recommendation service in Python, and a browser-based password manager.",
+  "I'm a full-stack developer with an interest in cybersecurity and applied machine learning. I've built payment-enabled web apps with React, Next.js, Node.js and PostgreSQL, a machine-learning recommendation service in Python, and a browser-based password manager.",
   "I hold the CCNA and Azure Fundamentals certifications. Outside of code I'm a Microsoft Learn Student Ambassador, a member of Strathmore's Cyber Security Club and a Young Leader with the Kenya Girl Guides Association. I speak English and Swahili fluently, and French at an advanced level.",
 ];
 
