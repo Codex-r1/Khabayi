@@ -2,6 +2,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // Set this to your real domain once deployed (used for canonical URLs).
-  site: 'https://example.com',
+  // The live address, used for canonical URLs and link previews.
+  site: 'https://ronah-portfolio.vercel.app',
 });
