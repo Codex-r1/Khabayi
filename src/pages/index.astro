@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site, about, skills, experience, education } from '../data/site';
+import { site, about, skills, experience, leadership, education, certifications } from '../data/site';
 
 const all = await getCollection('projects');
 const sort = (a: (typeof all)[number], b: (typeof all)[number]) =>
@@ -97,7 +97,7 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
     <section id="experience" class="section">
       <div class="section-head">
         <h2>Experience</h2>
-        <a class="btn" href={site.resumeUrl}>Download CV ↓</a>
+        {site.resumeUrl && <a class="btn" href={site.resumeUrl}>Download CV ↓</a>}
       </div>
 
       <ol class="list">
@@ -120,6 +120,23 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
         }
       </ol>
 
+      <h3 class="eyebrow edu">Leadership & community</h3>
+      <ol class="list">
+        {
+          leadership.map((l) => (
+            <li>
+              <div class="line">
+                <p class="title">
+                  {l.title} <span class="org">· {l.org}</span>
+                </p>
+                <span class="when">{l.period}</span>
+              </div>
+              {l.note && <p class="note">{l.note}</p>}
+            </li>
+          ))
+        }
+      </ol>
+
       <h3 class="eyebrow edu">Education</h3>
       <ol class="list">
         {
@@ -131,10 +148,16 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
                 </p>
                 <span class="when">{e.period}</span>
               </div>
+              {e.note && <p class="note">{e.note}</p>}
             </li>
           ))
         }
       </ol>
+
+      <h3 class="eyebrow edu">Certifications</h3>
+      <ul class="certs">
+        {certifications.map((c) => <li class="pill">{c}</li>)}
+      </ul>
     </section>
 
     <!-- Contact -->
@@ -185,6 +208,9 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
   .when { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-3); white-space: nowrap; }
   .points { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--ink-2); font-size: 0.975rem; }
   .edu { margin: 3rem 0 1rem; font-weight: 400; }
+  .note { margin: 0.4rem 0 0; color: var(--ink-2); font-size: 0.975rem; max-width: 46rem; }
+  .certs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .certs .pill { font-size: 0.875rem; padding: 0.55rem 0.85rem; }
 
   /* Contact */
   .contact { background: var(--panel); border-radius: calc(var(--radius) + 8px); padding: clamp(2rem, 6vw, 4rem); }

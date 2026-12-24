@@ -16,7 +16,10 @@ const tag = client ?? role;
       cover ? (
         <img src={cover} alt={coverAlt ?? ''} loading="lazy" />
       ) : (
-        <div class="placeholder">{title}</div>
+        <div class="placeholder" aria-hidden="true">
+          <span class="ph-title">{title}</span>
+          <span class="ph-stack">{stack.slice(0, 3).join(' / ')}</span>
+        </div>
       )
     }
   </div>
@@ -48,7 +51,19 @@ const tag = client ?? role;
     border-radius: 10px 10px 0 0;
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.25);
   }
-  .placeholder { display: grid; place-items: center; aspect-ratio: 2 / 1; color: var(--ink-3); }
+  .placeholder {
+    aspect-ratio: 2 / 1;
+    border-radius: 10px 10px 0 0;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    padding: 8%;
+  }
+  .ph-title { font-family: var(--accent-serif); font-style: italic; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1; color: var(--ink); }
+  .ph-stack { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
   .card:hover .frame { background: #ececee; }
 
   .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }

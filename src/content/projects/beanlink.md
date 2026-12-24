@@ -1,10 +1,10 @@
 ---
 title: Bean Link
-summary: One platform for Kenyan bean farmers to find farm inputs, get data-driven recommendations, sell their harvest and check market prices.
+summary: An agri-tech marketplace and ML platform for Kenyan bean farmers, with M-Pesa payments, input recommendations and market prices.
 category: academic
 year: 2026
 role: Final-year project
-stack: [React, Node.js, Express]
+stack: [React, Node.js, Express, Flask, PostgreSQL, Supabase, M-Pesa, Random Forest]
 liveUrl: https://beanlinkapp.site/
 cover: /images/beanlink.webp
 coverAlt: Bean Link home page, with the headline "Grow smarter. Sell with confidence." beside a photograph of farmers working in a field.
@@ -17,15 +17,20 @@ made on guesswork. Bean Link, my final-year project, brings it together in one p
 
 ## What I built
 
-A full-stack web platform with a React frontend and a Node.js / Express backend:
+A three-tier platform: a React frontend, a Node.js / Express API, a Flask machine-learning
+service and a Supabase PostgreSQL database.
 
-- **Marketplace**: find agricultural inputs from verified sellers nearby
-- **Smart input recommendations**: data-driven suggestions to help farmers choose the right inputs
-- **Sell your produce**: list harvested beans and connect with potential buyers
-- **Market prices**: current and historical bean prices, so farmers can decide when and where to sell
-- Accounts for farmers and sellers, with registration and log in
+- **Marketplace** for farm inputs from verified sellers, and for farmers to list their harvest
+- **Smart input recommendations** from a **Random Forest** model, with **SHAP** explanations
+  so that farmers can see *why* an input is recommended
+- **Market price dashboards** with current and historical bean prices
+- **Ratings, moderation** and **administrative verification** of sellers
 
-## Approach
+## Payments and transaction integrity
 
-The interface is built for its users: plain language, large actions such as *Explore
-Marketplace* and *Get Recommendations*, and photography rooted in Kenyan farming.
+Buyers pay with **M-Pesa STK Push** through Safaricom Daraja. Mobile-money callbacks can
+arrive late or more than once, so I built for it:
+
+- **Idempotent order creation**, so that retries never create duplicate orders
+- **Duplicate callback protection**, so that a payment is only ever applied once
+- **Two-party confirmation** of pickup or delivery before an order is complete
