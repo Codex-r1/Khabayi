@@ -1,40 +1,42 @@
 ---
 title: Old Turians Alumni Society
-summary: A membership, events and payments platform for St Andrew's Turi's alumni society, connecting Old Turians across East Africa and the world.
+summary: A membership, events and payments site for St Andrew's Turi's alumni society. Currently in development.
+label: Full-stack · Client project
 category: professional
 year: 2025
 client: St Andrew's School, Turi — Old Turians
 role: Freelance full-stack developer
-stack: [Next.js, TypeScript, Supabase, PostgreSQL, M-Pesa, Stripe, PayPal, Vercel]
+status: In development
+stack: [Next.js, TypeScript, Supabase, PostgreSQL]
 liveUrl: https://turi-ashen.vercel.app/
 cover: /images/turi.webp
 coverAlt: Old Turians home page, with the headline "Welcome home, Old Turian" above an aerial photograph of the St Andrew's Turi campus.
+architecture:
+  - - name: Frontend
+      tech: Next.js + TypeScript
+  - - name: Server
+      tech: Next.js
+  - - name: Database
+      tech: Supabase · PostgreSQL
+    - name: Payments
+      tech: M-Pesa · Stripe · PayPal
+    - name: Email
+      tech: Resend
 order: 1
 ---
 
-St Andrew's School, Turi has a community of former pupils that stretches back to 1931 and
-across the globe. The society needed one place to welcome them home: to sign up members,
-take payments, run events and keep everyone connected to the school.
+A website for St Andrew's Turi's alumni society, where former pupils can join, pay for
+membership and events, and stay connected to the school.
 
-## What I built
+## What I'm building
 
-A full alumni and membership management platform, built with Next.js, Supabase and
-PostgreSQL for institutional deployment:
+- Membership sign-up and member log in
+- Payments with M-Pesa, Stripe and PayPal
+- Events with ticketing, and a merchandise shop
+- Alumni stories and an alumni directory
+- Admin tools and transactional email (Resend)
 
-- **Membership** sign-up and management, with member log in
-- **Payments** through Safaricom Daraja (M-Pesa), Stripe and PayPal
-- **Events and ticketing**, plus a **shop** with merchandise and shipping workflows
-- **Alumni stories** and an **alumni directory** so members can find one another
-- **Transactional email** with Resend
-- **Administration** tools for managing members, payments and content
+## Highlights
 
-## Security
-
-The platform handles member information and payments, so I designed access in from the
-start: **role-based access control**, **session management**, and permissions built on
-least privilege and fail-safe defaults.
-
-## My role
-
-I worked on it solo, end to end: requirements, database architecture, API and payment
-integration, Vercel deployment and domain configuration.
+- Role-based access control and session management
+- Requirements, database design, integrations and deployment handled by me

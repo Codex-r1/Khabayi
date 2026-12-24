@@ -6,8 +6,8 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, stack, cover, coverAlt, client, role, year } = project.data;
-const tag = client ?? role;
+const { title, summary, stack, cover, coverAlt, client, role, year, label } = project.data;
+const who = client ?? role;
 ---
 
 <a href={`/projects/${project.id}/`} class="card">
@@ -24,12 +24,16 @@ const tag = client ?? role;
     }
   </div>
   <div class="info">
-    <div class="row">
-      <h3>{title}</h3>
-      {tag && <span class="pill">{tag}</span>}
-    </div>
+    {label && <p class="label">{label}</p>}
+    <h3>{title}</h3>
     <p class="summary">{summary}</p>
-    <p class="meta">{stack.join(' · ')} — {year}</p>
+    <ul class="stack" aria-label="Built with">
+      {stack.map((s) => <li>{s}</li>)}
+    </ul>
+    <p class="foot">
+      <span class="who">{[who, year].filter(Boolean).join(' · ')}</span>
+      <span class="cta">Read case study <span aria-hidden="true">→</span></span>
+    </p>
   </div>
 </a>
 
@@ -66,13 +70,32 @@ const tag = client ?? role;
   .ph-stack { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
   .card:hover .frame { background: #ececee; }
 
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  h3 { font-size: 1.25rem; }
-  .card:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .summary { margin: 0.4rem 0 0.5rem; color: var(--ink-2); font-size: 0.975rem; line-height: 1.55; }
-  .meta { margin: 0; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
-
-  @media (max-width: 480px) {
-    .row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .label {
+    margin: 0 0 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
   }
+  h3 { font-size: 1.3125rem; }
+  .card:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .summary { margin: 0.45rem 0 0.85rem; color: var(--ink-2); font-size: 1rem; line-height: 1.55; }
+
+  .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .stack li {
+    font-size: 0.8125rem;
+    line-height: 1;
+    padding: 0.4rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+
+  .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 1rem 0 0; font-size: 0.875rem; }
+  .who { color: var(--ink-3); }
+  .cta { color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .cta span { display: inline-block; transition: transform 0.15s; }
+  .card:hover .cta span { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { .cta span { transition: none; } }
 </style>

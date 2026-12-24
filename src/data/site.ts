@@ -5,25 +5,29 @@
 export const site = {
   name: 'Ronah Abucheli',
   role: 'Full-Stack Developer',
+  // Specialisation interests, shown under your name in the intro
+  interests: 'Cybersecurity & applied machine learning',
   location: 'Nairobi, Kenya',
   avatar: '/images/avatar.jpg',
   // Wrap words in *asterisks* to set them in the serif italic accent.
-  headline: 'I build *secure, useful* software for clients, communities and the classroom.',
+  headline: 'I build *secure, practical* software, from payment platforms to machine-learning tools.',
   tagline:
-    'Full-stack developer and CCNA-certified final-year Informatics & Computer Science student at Strathmore University. I build payment-enabled web apps with React, Next.js, Node.js, Spring Boot and PostgreSQL, designed with security in mind from the start.',
-  currently: 'Open to graduate software & security roles',
-  focus: 'Full-stack development & secure systems',
+    'Full-stack developer and final-year Informatics & Computer Science student at Strathmore University. I build secure, data-driven web applications with React, Next.js, Node.js, Spring Boot and PostgreSQL, with a focus on cybersecurity and applied machine learning.',
+  currently: 'Open to graduate software roles · Graduating Dec 2026',
+  focus: 'Full-stack development, security & applied ML',
   available: true, // shows the green "Available for work" badge
   email: 'ronahacheli@gmail.com',
   // Put a PDF at /public/resume.pdf and set this to '/resume.pdf' to show the "Download CV" button.
   resumeUrl: '',
-  socials: [{ label: 'GitHub', url: 'https://github.com/Codex-r1' }],
+  socials: [
+    { label: 'GitHub', url: 'https://github.com/Codex-r1' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ronah-abucheli-100157294/' },
+  ],
 };
 
 export const about = [
-  "I'm a full-stack developer who sits where software engineering meets security. I've shipped production apps for real organisations, from an alumni society's membership and payments platform to a digital-safety learning app for young people, and I build them so they keep working, and stay safe, after launch day.",
-  'On the engineering side I work across React, Next.js, Node.js, Spring Boot and PostgreSQL, and I enjoy the hard parts of payments: M-Pesa, Stripe and PayPal integrations, idempotent orders and protection against duplicate callbacks. On the security side I hold the CCNA and Azure Fundamentals, and I bring least privilege, role-based access control and sound cryptography (AES-GCM, SHA-256) into the apps I build.',
-  "Outside of code I'm a Microsoft Learn Student Ambassador, a member of Strathmore's Cyber Security Club and a Young Leader with the Kenya Girl Guides Association, mentoring young people in digital literacy. I speak English and Swahili fluently, and French at an advanced level.",
+  "I'm a full-stack developer and final-year Informatics & Computer Science student at Strathmore University, with an interest in cybersecurity and applied machine learning. I've built payment-enabled web apps with React, Next.js, Node.js and PostgreSQL, a machine-learning recommendation service in Python, and a browser-based password manager.",
+  "I hold the CCNA and Azure Fundamentals certifications. Outside of code I'm a Microsoft Learn Student Ambassador, a member of Strathmore's Cyber Security Club and a Young Leader with the Kenya Girl Guides Association. I speak English and Swahili fluently, and French at an advanced level.",
 ];
 
 export const skills: { group: string; items: string[] }[] = [
@@ -61,7 +65,7 @@ export const experience: {
     org: 'Independent',
     period: '2024 — Present',
     points: [
-      'Built an alumni and membership platform with Next.js, Supabase and PostgreSQL, with role-based access control and session management.',
+      'Building an alumni and membership platform with Next.js, Supabase and PostgreSQL, with role-based access control and session management.',
       'Integrated M-Pesa, Stripe and PayPal alongside event ticketing, merchandise, shipping and Resend email workflows.',
       'Owned requirements, database architecture, API integration, Vercel deployment and domain configuration.',
     ],
