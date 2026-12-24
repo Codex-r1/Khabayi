@@ -16,6 +16,8 @@ const projects = defineCollection({
     liveUrl: z.url().optional(),
     repoUrl: z.url().optional(),
     featured: z.boolean().default(false),
+    // Set to true to hide a project from the site until it's ready
+    draft: z.boolean().default(false),
     // Optional image in /public, e.g. /images/my-app.jpg — shown at the top of the project page
     cover: z.string().optional(),
     coverAlt: z.string().optional(),

@@ -42,6 +42,7 @@ stack: [React, Node.js]
 liveUrl: https://...       # optional
 repoUrl: https://...       # optional
 order: 1                   # lower = shown first in its section
+draft: true                # optional: hide it from the site until it's ready
 ---
 
 ## The problem

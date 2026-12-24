@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { site, about, skills, experience, leadership, education, certifications } from '../data/site';
 
-const all = await getCollection('projects');
+const all = await getCollection('projects', (p) => !p.data.draft);
 const sort = (a: (typeof all)[number], b: (typeof all)[number]) =>
   a.data.order - b.data.order || b.data.year - a.data.year;
 

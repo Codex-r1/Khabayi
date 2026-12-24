@@ -4,6 +4,7 @@ summary: A full-stack job board that connects employers with job seekers in the 
 category: academic
 year: 2024
 stack: [MongoDB, Express, React, Node.js]
+draft: true # hidden until the project and its link are ready
 order: 3
 ---
 

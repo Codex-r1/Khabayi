@@ -5,6 +5,7 @@ category: academic
 year: 2024
 role: Cryptography project
 stack: [JavaScript, Web Crypto API, AES-GCM, SHA-256]
+draft: true # hidden until the project and its link are ready
 order: 2
 ---
 
