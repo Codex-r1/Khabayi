@@ -27,6 +27,7 @@ const { Content } = await render(project);
 const { title, summary, year, role, client, stack, liveUrl, repoUrl, category, cover, coverAlt, label, status, architecture } =
   project.data;
 const back = category === 'professional' ? '/#work' : '/#academic';
+const inDevelopment = status?.toLowerCase().startsWith('in development') ?? false;
 const kind = category === 'professional' ? 'Real-world project' : 'Academic project';
 ---
 
@@ -40,7 +41,7 @@ const kind = category === 'professional' ? 'Real-world project' : 'Academic proj
       <p class="summary">{summary}</p>
       {(liveUrl || repoUrl) && (
         <div class="actions">
-          {liveUrl && <a class="btn btn-dark" href={liveUrl} rel="noopener">Visit live site ↗</a>}
+          {liveUrl && <a class="btn btn-dark" href={liveUrl} rel="noopener">{inDevelopment ? 'View preview' : 'Visit live site'} ↗</a>}
           {repoUrl && <a class="btn" href={repoUrl} rel="noopener">View source ↗</a>}
         </div>
       )}
