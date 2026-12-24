@@ -1,7 +1,7 @@
 # Portfolio
 
-A personal developer portfolio built with [Astro](https://astro.build), in an editorial, print-inspired style:
-serif display type, ruled grids, numbered project indexes. Smooth scrolling and a quiet cross-fade between pages, no other animation.
+A personal developer portfolio built with [Astro](https://astro.build): clean white layout, large project cards
+with screenshots, smooth scrolling and a quiet cross-fade between pages.
 
 ## Run it locally
 
@@ -16,7 +16,8 @@ npm run dev        # http://localhost:4321
 
 | What | Where |
 | --- | --- |
-| Name, headline, tagline, email, socials | `src/data/site.ts` (wrap words in `*asterisks*` in the headline to italicise them) |
+| Name, avatar, headline, tagline, email, socials | `src/data/site.ts` (wrap words in `*asterisks*` in the headline for the serif italic accent) |
+| Avatar image | `public/images/avatar.jpg` (square, at least 400×400) |
 | About text, skills | `src/data/site.ts` |
 | Experience & education | `src/data/site.ts` |
 | Your CV | Put it at `public/resume.pdf` |
@@ -48,7 +49,7 @@ order: 1                   # lower = shown first in its section
 ## Outcome
 ```
 
-Screenshots: put images in `public/images/`. Add `cover: /images/my-app.jpg` (and `coverAlt`) to the front matter for a
+Screenshots: put images in `public/images/` (about 2:1, e.g. 1900×950, works best). Add `cover: /images/my-app.jpg` (and `coverAlt`) to the front matter for a
 full-width image at the top of the project page, or reference images inline as `![Alt text](/images/my-app-2.png)`.
 
 The four projects that ship with the template are examples. Delete them once you add your own.

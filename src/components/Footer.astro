@@ -4,31 +4,19 @@ const year = new Date().getFullYear();
 ---
 
 <footer>
-  <div class="wrap">
-    <hr class="rule" />
-    <div class="grid-12 cols">
-      <p class="label c1">© {year} {site.name}</p>
-      <p class="label c2">
-        Set in Instrument Serif, Newsreader<br />& IBM Plex Mono. Built with Astro.
-      </p>
-      <p class="label c3">
-        {site.socials.map((s) => <a href={s.url} rel="noopener">{s.label}</a>)}
-      </p>
-      <p class="label c4"><a href="#top">Back to top ↑</a></p>
-    </div>
+  <div class="wrap row">
+    <span>© {year} {site.name}</span>
+    <span class="links">
+      {site.socials.map((s) => <a href={s.url} rel="noopener">{s.label}</a>)}
+      <a href="#top">Back to top ↑</a>
+    </span>
   </div>
 </footer>
 
 <style>
-  footer { padding: 0 0 2.5rem; }
-  .cols { padding-top: 1.25rem; row-gap: 1rem; }
-  .cols p { margin: 0; line-height: 1.7; }
-  .c1 { grid-column: 1 / span 3; }
-  .c2 { grid-column: 4 / span 4; color: var(--ink-3); }
-  .c3 { grid-column: 8 / span 3; display: flex; gap: 1.25rem; }
-  .c4 { grid-column: 11 / -1; text-align: right; }
-  a { text-decoration: none; }
-  @media (max-width: 800px) {
-    .c1, .c2, .c3, .c4 { grid-column: 1 / -1; text-align: left; }
-  }
+  footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.5rem; font-size: 0.875rem; color: var(--ink-3); }
+  .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .links { display: flex; gap: 1.5rem; }
+  .links a { color: var(--ink-2); }
+  .links a:hover { color: var(--ink); }
 </style>

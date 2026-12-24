@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, stack, cover, coverAlt, client, role, year } = project.data;
+const tag = client ?? role;
+---
+
+<a href={`/projects/${project.id}/`} class="card">
+  <div class="frame">
+    {
+      cover ? (
+        <img src={cover} alt={coverAlt ?? ''} loading="lazy" />
+      ) : (
+        <div class="placeholder">{title}</div>
+      )
+    }
+  </div>
+  <div class="info">
+    <div class="row">
+      <h3>{title}</h3>
+      {tag && <span class="pill">{tag}</span>}
+    </div>
+    <p class="summary">{summary}</p>
+    <p class="meta">{stack.join(' · ')} — {year}</p>
+  </div>
+</a>
+
+<style>
+  .card { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  .frame {
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: clamp(1rem, 3.5%, 1.75rem) clamp(1rem, 3.5%, 1.75rem) 0;
+    overflow: hidden;
+    transition: background-color 0.2s;
+  }
+  .frame img {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.25);
+  }
+  .placeholder { display: grid; place-items: center; aspect-ratio: 2 / 1; color: var(--ink-3); }
+  .card:hover .frame { background: #ececee; }
+
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  h3 { font-size: 1.25rem; }
+  .card:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .summary { margin: 0.4rem 0 0.5rem; color: var(--ink-2); font-size: 0.975rem; line-height: 1.55; }
+  .meta { margin: 0; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+
+  @media (max-width: 480px) {
+    .row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  }
+</style>
