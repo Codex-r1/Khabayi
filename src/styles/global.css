@@ -1,6 +1,5 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/bodoni-moda/opsz.css';
-@import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 
 /* ── Tokens ─────────────────────────────────────────────── */
 :root {
@@ -15,7 +14,6 @@
 
   --sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
   --display: 'Bodoni Moda Variable', 'Bodoni 72', Didot, Georgia, serif;  /* large headlines only */
-  --accent-serif: var(--display);
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;           /* code only */
 
   --wide: 72rem;
@@ -52,8 +50,6 @@ h1 { font-variation-settings: 'opsz' 14; }
 h2 { font-variation-settings: 'opsz' 11; }
 img { display: block; max-width: 100%; height: auto; }
 
-/* Serif italic accent word, e.g. in the headline */
-.accent, h1 em, h2 em { font-family: var(--accent-serif); font-style: italic; font-weight: 500; }
 
 /* ── Helpers ────────────────────────────────────────────── */
 .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }

@@ -11,8 +11,7 @@ const sort = (a: (typeof all)[number], b: (typeof all)[number]) =>
 const professional = all.filter((p) => p.data.category === 'professional').sort(sort);
 const academic = all.filter((p) => p.data.category === 'academic').sort(sort);
 
-// *word* → <em>word</em>
-const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
+const headline = site.headline;
 ---
 
 <Base>
@@ -28,7 +27,7 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
         </div>
       </div>
 
-      <h1 set:html={headline} />
+      <h1>{headline}</h1>
 
       <p class="lead">{site.tagline}</p>
 
@@ -164,7 +163,7 @@ const headline = site.headline.replace(/\*(.+?)\*/g, '<em>$1</em>');
     <!-- Contact -->
     <section id="contact" class="section">
       <div class="contact">
-        <h2>Got a project in mind? <em>Let's talk.</em></h2>
+        <h2>Got a project in mind? Let's talk.</h2>
         <p>I'm open to new roles, freelance work and collaborations. Email is the fastest way to reach me.</p>
         <div class="actions">
           <a class="btn btn-dark" href={`mailto:${site.email}`}>{site.email}</a>
