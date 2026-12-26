@@ -18,7 +18,7 @@
 
   --wide: 72rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --radius: 16px;
+  --radius: 0;
 }
 
 /* ── Base ───────────────────────────────────────────────── */
@@ -40,7 +40,7 @@ body {
 ::selection { background: var(--ink); color: var(--bg); }
 
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
 /* Big headlines in Bodoni Moda; smaller headings stay in Inter for readability */
@@ -69,9 +69,8 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 0.4rem;
   font-size: 0.8125rem;
   line-height: 1;
-  padding: 0.45rem 0.7rem;
-  border-radius: 999px;
-  background: var(--panel);
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
   color: var(--ink-2);
   white-space: nowrap;
 }
@@ -81,8 +80,7 @@ img { display: block; max-width: 100%; height: auto; }
   align-items: center;
   gap: 0.45rem;
   height: 2.625rem;
-  padding: 0 1.1rem;
-  border-radius: 999px;
+  padding: 0 1.25rem;
   font-size: 0.9375rem;
   font-weight: 500;
   border: 1px solid var(--line);
@@ -97,19 +95,23 @@ img { display: block; max-width: 100%; height: auto; }
 .text-link { border-bottom: 1px solid var(--line); transition: border-color 0.15s; }
 .text-link:hover { border-color: var(--ink); }
 
-/* Section heading row: title left, note right */
+/* Section heading: a full-width rule, then number · title · note, like a magazine contents line */
 .section { padding: 4.5rem 0; }
 .section-head {
-  display: flex;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
   align-items: baseline;
-  justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 2rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 1.1rem;
+  margin-bottom: 2.5rem;
 }
+.section-head .num { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.09em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .section-head h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
-.section-head p { margin: 0; color: var(--ink-3); font-size: 0.9375rem; }
+.section-head > :last-child:not(h2) { margin: 0; color: var(--ink-3); font-size: 0.9375rem; justify-self: end; }
 
 @media (max-width: 640px) {
   .section { padding: 3.25rem 0; }
-  .section-head { flex-direction: column; gap: 0.35rem; }
+  .section-head { grid-template-columns: 1fr; gap: 0.4rem; }
+  .section-head > :last-child:not(h2) { justify-self: start; }
 }

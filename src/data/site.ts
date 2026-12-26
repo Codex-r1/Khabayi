@@ -12,7 +12,7 @@ export const site = {
   headline: 'I build secure, practical software, from payment platforms to machine-learning tools.',
   tagline:
     'Full-stack developer building secure, data-driven web applications with React, Next.js, Node.js, Spring Boot and PostgreSQL, with a focus on cybersecurity and applied machine learning.',
-  currently: 'Open to software engineering roles',
+  currently: 'Software engineering roles',
   focus: 'Full-stack development, security & applied ML',
   available: true, // shows the green "Available for work" badge
   email: 'ronahacheli@gmail.com',

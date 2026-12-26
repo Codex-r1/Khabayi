@@ -115,13 +115,11 @@ const kind = category === 'professional' ? 'Real-world project' : 'Academic proj
   .cover {
     margin: 0;
     background: var(--panel);
-    border-radius: calc(var(--radius) + 8px);
     padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 0;
     overflow: hidden;
   }
   .cover img {
     width: 100%;
-    border-radius: 12px 12px 0 0;
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 20px 50px -20px rgb(0 0 0 / 0.3);
   }
 
@@ -143,8 +141,8 @@ const kind = category === 'professional' ? 'Real-world project' : 'Academic proj
   .body :global(ul), .body :global(ol) { padding-left: 1.2rem; margin: 0 0 1.25rem; }
   .body :global(li) { margin-bottom: 0.45rem; }
   .body :global(li::marker) { color: var(--ink-3); }
-  .body :global(img) { border-radius: 12px; border: 1px solid var(--line); margin: 1.5rem 0; }
-  .body :global(code) { font-family: var(--mono); font-size: 0.85em; background: var(--panel); padding: 0.15em 0.4em; border-radius: 5px; }
+  .body :global(img) { border: 1px solid var(--line); margin: 1.5rem 0; }
+  .body :global(code) { font-family: var(--mono); font-size: 0.85em; background: var(--panel); padding: 0.15em 0.4em; }
   .body :global(a) { color: var(--ink); border-bottom: 1px solid var(--line); }
 
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
