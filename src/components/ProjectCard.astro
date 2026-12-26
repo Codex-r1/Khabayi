@@ -52,12 +52,10 @@ const who = client ?? role;
     aspect-ratio: 2 / 1;
     object-fit: cover;
     object-position: top left;
-    border-radius: 10px 10px 0 0;
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.25);
   }
   .placeholder {
     aspect-ratio: 2 / 1;
-    border-radius: 10px 10px 0 0;
     background: var(--bg);
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.25);
     display: flex;
@@ -66,7 +64,7 @@ const who = client ?? role;
     gap: 0.6rem;
     padding: 8%;
   }
-  .ph-title { font-family: var(--accent-serif); font-style: italic; font-variation-settings: 'opsz' 14; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1; color: var(--ink); }
+  .ph-title { font-family: var(--display); font-variation-settings: 'opsz' 14; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1; color: var(--ink); }
   .ph-stack { font-size: 0.8125rem; color: var(--ink-3); }
   .card:hover .frame { background: #ececee; }
 
@@ -87,7 +85,6 @@ const who = client ?? role;
     font-size: 0.8125rem;
     line-height: 1;
     padding: 0.4rem 0.6rem;
-    border-radius: 999px;
     border: 1px solid var(--line);
     color: var(--ink-2);
   }
